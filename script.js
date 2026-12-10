@@ -1,0 +1,206 @@
+// Project Data
+
+const projects = [
+{
+    number: "01",
+    title: "Biomimetic Robotic Hand",
+    description: "A 14-degree-of-freedom robotic hand with a fully articulating thumb.",
+    link: "robotic-hand.html",
+    media: [
+    ]
+},
+{
+    number: "02",
+    title: "Functional Gradient Gyroid",
+    description: "MATLAB-generated gyroid structures with customizable gradients.",
+    link: "gyroid.html",
+    media: [
+    ]
+},
+{
+    number: "03",
+    title: "Control Moment Gyroscope",
+    description: "Designed, manufactured, and tested a miniature differential CMG for heading control of robotic mechanisms.",
+    link: "cmg.html",
+    media: [
+    ]
+},
+{
+    number: "04",
+    title: "Thermoelectric Generator",
+    description: "Design and optimization of a thermoelectric generator including thermal analysis and fin design.",
+    link: "teg.html",
+    media: [
+    ]
+},
+];
+
+// Contact Data
+
+const contacts = [
+{
+    title: "Email",
+    content: "krhodesinmi@gmail.com",
+    href: "mailto:krhodesinmi@gmail.com",
+    color: "blue"
+},
+{
+    title: "LinkedIn",
+    content: "View Profile",
+    href: "https://www.linkedin.com/in/kimber-rhodes/",
+    color: "green"
+},
+{
+    title: "Resume",
+    content: "Download PDF",
+    href: "",
+    color: "red"
+},
+{
+    title: "Location",
+    content: "East Lansing, MI",
+    href: null,
+    color: "yellow"
+}
+];
+
+// Generate Project Sections
+
+const container =
+    document.getElementById("projects-container");
+
+projects.forEach((project, index) => {
+
+    const mediaHTML =
+        project.media.map((file, mediaIndex) => `
+            <img
+                src="${file}"
+                alt="${project.title}"
+                class="project-bg ${mediaIndex === 0 ? "active" : ""}">
+        `).join("");
+
+    container.innerHTML += `
+        <section
+            id="project${index + 1}"
+            class="project project-${index + 1}">
+
+            <div class="project-number">
+                ${project.number}
+            </div>
+
+            <div class="project-media">
+
+                ${mediaHTML}
+
+                <button class="carousel-btn prev">
+                    ❮
+                </button>
+
+                <button class="carousel-btn next">
+                    ❯
+                </button>
+
+            </div>
+
+            <div class="project-content">
+
+                <h2 class="project-title">
+                    ${project.title}
+                </h2>
+
+                <p class="project-description">
+                    ${project.description}
+                </p>
+
+                <a
+                    href="${project.link}"
+                    class="case-study-btn">
+                    Technical Details
+                </a>
+
+            </div>
+
+        </section>
+    `;
+});
+
+// Generate Contact Columns
+
+const contactSection =
+    document.getElementById("contact");
+
+contacts.forEach(contact => {
+
+    contactSection.innerHTML += `
+
+        <div
+            class="contact-column"
+            style="--accent: var(--${contact.color});">
+
+            <h3>
+                ${contact.title}
+            </h3>
+
+            ${
+                contact.href
+                ? `<a href="${contact.href}"
+                      target="_blank">
+                      ${contact.content}
+                   </a>`
+                : `<p>${contact.content}</p>`
+            }
+
+        </div>
+
+    `;
+});
+
+// Carousel
+
+const projectSections =
+    document.querySelectorAll(".project");
+
+projectSections.forEach(project => {
+
+    const media =
+        project.querySelectorAll(".project-bg");
+
+    const nextBtn =
+        project.querySelector(".next");
+
+    const prevBtn =
+        project.querySelector(".prev");
+
+    if (!nextBtn || !prevBtn) return;
+
+    let current = 0;
+
+    function showSlide(index) {
+
+        media.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        media[index].classList.add("active");
+    }
+
+    nextBtn.addEventListener("click", () => {
+
+        current =
+            (current + 1) % media.length;
+
+        showSlide(current);
+
+    });
+
+    prevBtn.addEventListener("click", () => {
+
+        current =
+            (current - 1 + media.length) %
+            media.length;
+
+        showSlide(current);
+
+    });
+
+});
