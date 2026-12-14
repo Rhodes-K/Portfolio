@@ -23,6 +23,7 @@ const projects = [
     description: "Designed, manufactured, and tested a miniature differential CMG for heading control of robotic mechanisms.",
     link: "cmg.html",
     media: [
+        "Media/0001-0136.webm"
     ]
 },
 {
@@ -72,13 +73,34 @@ const container =
 projects.forEach((project, index) => {
 
     const mediaHTML =
-        project.media.map((file, mediaIndex) => `
+    project.media.map((file, mediaIndex) => {
+
+        const activeClass =
+            mediaIndex === 0 ? "active" : "";
+
+        if (file.endsWith(".webm") ||
+            file.endsWith(".mp4")) {
+
+            return `
+                <video
+                    class="project-bg ${activeClass}"
+                    autoplay
+                    muted
+                    loop
+                    playsinline>
+                    <source src="${file}" type="video/webm">
+                </video>
+            `;
+        }
+
+        return `
             <img
                 src="${file}"
                 alt="${project.title}"
-                class="project-bg ${mediaIndex === 0 ? "active" : ""}">
-        `).join("");
-
+                class="project-bg ${activeClass}">
+        `;
+    }).join("");
+    
     container.innerHTML += `
         <section
             id="project${index + 1}"
