@@ -1,3 +1,4 @@
+alert("SCRIPT LOADED");
 // Project Data
 
 const projects = [
@@ -101,6 +102,10 @@ projects.forEach((project, index) => {
                 class="project-bg ${activeClass}">
         `;
     }).join("");
+
+console.log(project.title);
+console.log(project.media);
+console.log(mediaHTML);
     
     container.innerHTML += `
         <section
