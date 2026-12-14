@@ -151,22 +151,6 @@ ul {
     z-index: 0;
 }
 
-.project-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background:
-        linear-gradient(
-            to right,
-            rgba(0,0,0,0.35),
-            rgba(0,0,0,0.65)
-        );
-
-    z-index: 1;
-    pointer-events: none;
-}
-
 .project-bg {
     position: absolute;
     inset: 0;
@@ -226,43 +210,24 @@ ul {
 
 /* -- PROJECT ACCENTS -- */
 
-.project-1::before {
-    background:
-        linear-gradient(
-            90deg,
-            var(--blue) 0%,
-            rgba(0,0,0,0.8) 55%,
-            var(--black) 100%
-        );
-}
+.project-1 { --project-accent: var(--blue); }
+.project-2 { --project-accent: var(--green); }
+.project-3 { --project-accent: var(--red); }
+.project-4 { --project-accent: var(--yellow); }
 
-.project-2::before {
-    background:
-        linear-gradient(
-            90deg,
-            var(--green) 0%,
-            rgba(0,0,0,0.8) 55%,
-            var(--black) 100%
-        );
-}
+.project::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
 
-.project-3::before {
     background:
         linear-gradient(
             90deg,
-            var(--red) 0%,
-            rgba(0,0,0,0.8) 55%,
-            var(--black) 100%
-        );
-}
-
-.project-4::before {
-    background:
-        linear-gradient(
-            90deg,
-            var(--yellow) 0%,
-            rgba(0,0,0,0.8) 55%,
-            var(--black) 100%
+            color-mix(in srgb, var(--project-accent) 55%, black) 0%,
+            rgba(0,0,0,0.35) 40%,
+            rgba(0,0,0,0.15) 70%,
+            transparent 100%
         );
 }
 
