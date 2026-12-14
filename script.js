@@ -87,7 +87,8 @@ projects.forEach((project, index) => {
                     autoplay
                     muted
                     loop
-                    playsinline>
+                    playsinline
+                    controls>
                     <source src="${file}" type="video/webm">
                 </video>
             `;
