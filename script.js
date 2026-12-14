@@ -1,4 +1,3 @@
-alert("SCRIPT LOADED");
 // Project Data
 
 const projects = [
@@ -87,9 +86,8 @@ projects.forEach((project, index) => {
                     class="project-bg ${activeClass}"
                     autoplay
                     muted
-                    loop
                     playsinline
-                    controls>
+                    preload="auto">
                     <source src="${file}" type="video/webm">
                 </video>
             `;
@@ -102,10 +100,6 @@ projects.forEach((project, index) => {
                 class="project-bg ${activeClass}">
         `;
     }).join("");
-
-console.log(project.title);
-console.log(project.media);
-console.log(mediaHTML);
     
     container.innerHTML += `
         <section
@@ -230,5 +224,18 @@ projectSections.forEach(project => {
         showSlide(current);
 
     });
+    
+    document.querySelectorAll("video").forEach(video => {
 
+    video.addEventListener("ended", () => {
+
+        // Pause for 3 seconds
+        setTimeout(() => {
+            video.currentTime = 0;
+            video.play();
+        }, 3000);
+
+    });
+
+});
 });
