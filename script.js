@@ -7,6 +7,8 @@ const projects = [
     description: "A 14-degree-of-freedom robotic hand with a fully articulating thumb.",
     link: "robotic-hand.html",
     media: [
+        {src:"Media/HandAsm.png", alt:"Full hand assembly image"},
+        {src:"Media/FingerProt.png", alt:"Compliant mechanism prototype print for finger mechanism"}
     ]
 },
 {
