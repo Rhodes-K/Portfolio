@@ -239,18 +239,19 @@ ul {
 .project-3 { --project-accent: var(--red); }
 .project-4 { --project-accent: var(--yellow); }
 
-.project::before {
+.project-media::after {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 1;
 
-    background:
-        linear-gradient(
-            90deg,
-            color-mix(in srgb, var(--project-accent) 55%, black) 0%,
-            hsla(var(--black-hsl),0.25) 45%
-        );
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--project-accent) 55%, black) 0%,
+        hsla(var(--black-hsl), 0.25) 45%
+    );
+
+    z-index: 1;
+    pointer-events: none;
 }
 
 /* -- BUTTONS -- */
@@ -280,7 +281,7 @@ ul {
     top: 50%;
 
     transform: translateY(-50%);
-
+    
     background: none;
     border: none;
 
@@ -299,7 +300,7 @@ ul {
 }
 
 .carousel-btn:hover {
-    color: hsla(var(--white-hsl),0.35);
+    color: hsla(var(--white-hsl),0.7);
 }
 
 .prev {
