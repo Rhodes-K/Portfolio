@@ -252,21 +252,18 @@ function showSlide(index) {
 
 }
 
-    // Next arrow
-    nextBtn.addEventListener("click", () => {
+// Next arrow
+nextBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    showSlide(current + 1);
+});
 
-        showSlide(current + 1);
-
-    });
-
-
-    // Previous arrow
-    prevBtn.addEventListener("click", () => {
-
-        showSlide(current - 1);
-
-    });
-
+// Previous arrow
+prevBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    showSlide(current - 1);
+});
+    
     // Video completion
     media.forEach(item => {
 
