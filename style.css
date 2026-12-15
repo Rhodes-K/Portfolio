@@ -2,7 +2,9 @@
 
 :root {
     --black: hsl(0, 0%, 2%);
+    --black-hsl: 0 0% 2%;
     --white: hsl(0, 0%, 100%);
+    --white-hsl: 0 0% 100%;
     --creme: hsl(50, 82%, 90%);
 
     --blue: hsl(215, 100%, 25%);
@@ -111,14 +113,15 @@ ul {
 }
 
 .hero-content {
-    position: left: 50px;
+    position: relative;
+    left: 50px;
 
     z-index: 1;
 
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
 
-    background: rgba(0,0,0,0.3);
+    background: hsla(var(--black-hsl),0.3);
 
     border-radius: 20px;
 
@@ -208,7 +211,7 @@ ul {
     font-weight: 900;
     line-height: 1;
 
-    color: rgba(255,255,255,0.25);
+    color: hsla(var(--white-hsl),0.25);
 
     z-index: 5;
 }
@@ -246,9 +249,7 @@ ul {
         linear-gradient(
             90deg,
             color-mix(in srgb, var(--project-accent) 55%, black) 0%,
-            rgba(0,0,0,0.35) 40%,
-            rgba(0,0,0,0.15) 70%,
-            transparent 100%
+            transparent 80%
         );
 }
 
@@ -283,7 +284,7 @@ ul {
     background: none;
     border: none;
 
-    color: rgba(255,255,255,0.25);
+    color: hsla(var(--white-hsl),0.25);
 
     font-size: clamp(5rem, 10vw, 9rem);
     font-weight: 600;
@@ -298,7 +299,7 @@ ul {
 }
 
 .carousel-btn:hover {
-    color: rgba(255,255,255,0.35);
+    color: hsla(var(--white-hsl),0.35);
 }
 
 .prev {
