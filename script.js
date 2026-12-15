@@ -122,11 +122,11 @@ projects.forEach((project, index) => {
 
                 ${mediaHTML}
 
-                <button class="carousel-btn prev"> aria-label="Previous image">
+                <button class="carousel-btn prev" aria-label="Previous image">
                     ❮
                 </button>
 
-                <button class="carousel-btn next"> aria-label="Next image">
+                <button class="carousel-btn next" aria-label="Next image">
                     ❯
                 </button>
 
