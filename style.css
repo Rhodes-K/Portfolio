@@ -2,9 +2,9 @@
 
 :root {
     --black: hsl(0, 0%, 2%);
-    --black-hsl: 0 0% 2%;
+    --black-hsl: 0, 0%, 2%;
     --white: hsl(0, 0%, 100%);
-    --white-hsl: 0 0% 100%;
+    --white-hsl: 0, 0%, 100%;
     --creme: hsl(50, 82%, 90%);
 
     --blue: hsl(215, 100%, 25%);
@@ -249,7 +249,7 @@ ul {
         linear-gradient(
             90deg,
             color-mix(in srgb, var(--project-accent) 55%, black) 0%,
-            transparent 45%
+            hsla(var(--black-hsl),0.25) 45%
         );
 }
 
