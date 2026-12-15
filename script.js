@@ -187,53 +187,7 @@ contacts.forEach(contact => {
 
 // Carousel
 
-const projectSections =
-    document.querySelectorAll(".project");
-
-projectSections.forEach(project => {
-
-    const media =
-        project.querySelectorAll(".project-bg");
-
-    const nextBtn =
-        project.querySelector(".next");
-
-    const prevBtn =
-        project.querySelector(".prev");
-
-    if (!nextBtn || !prevBtn) return;
-
-    let current = 0;
-
-    function showSlide(index) {
-
-        media.forEach(item => {
-            item.classList.remove("active");
-        });
-
-        media[index].classList.add("active");
-    }
-
-    nextBtn.addEventListener("click", () => {
-
-        current =
-            (current + 1) % media.length;
-
-        showSlide(current);
-
-    });
-
-    prevBtn.addEventListener("click", () => {
-
-        current =
-            (current - 1 + media.length) %
-            media.length;
-
-        showSlide(current);
-
-    });
-    
-    document.querySelectorAll("video").forEach(video => {
+document.querySelectorAll("video").forEach(video => {
 
     video.addEventListener("ended", () => {
 
@@ -246,4 +200,36 @@ projectSections.forEach(project => {
     });
 
 });
+
+const projectSections = document.querySelectorAll(".project");
+
+projectSections.forEach(project => {
+
+    const media = project.querySelectorAll(".project-bg");
+    const nextBtn = project.querySelector(".next");
+    const prevBtn = project.querySelector(".prev");
+
+    if (media.length <= 1) {
+        nextBtn.style.display = "none";
+        prevBtn.style.display = "none";
+        return;
+    }
+
+    let current = 0;
+
+    function showSlide(index) {
+        media.forEach(item => {item.classList.remove("active");});
+        media[index].classList.add("active");
+    }
+
+    nextBtn.addEventListener("click", () => {
+        current = (current + 1) % media.length;
+        showSlide(current);
+    });
+
+    prevBtn.addEventListener("click", () => {
+        current = (current - 1 + media.length) % media.length;
+        showSlide(current);
+    });
+    
 });
