@@ -23,7 +23,7 @@ const projects = [
     description: "Designed, manufactured, and tested a miniature differential CMG for heading control of robotic mechanisms.",
     link: "cmg.html",
     media: [
-        "Media/0001-0136.webm"
+        {src:"Media/0001-0136.webm",alt:"CMG assembly blow up animation",scale:.9,position:"center right"
     ]
 },
 {
@@ -73,13 +73,16 @@ const container =
 projects.forEach((project, index) => {
 
     const mediaHTML =
-    project.media.map((file, mediaIndex) => {
+    project.media.map((media, mediaIndex) => {
 
-        const activeClass =
-            mediaIndex === 0 ? "active" : "";
-
-        if (file.endsWith(".webm") ||
-            file.endsWith(".mp4")) {
+        const activeClass = mediaIndex === 0 ? "active" : "";
+        const src = media.src;
+        const alt = media.alt ?? project.title;
+        const scale = media.scale ?? 1;
+        const position = media.position ?? "center center";
+        const mediaStyle = 'object-position:${position};transform:scale(${scale});';
+        
+        if (src.endsWith(".webm") || src.endsWith(".mp4")) {
 
             return `
                 <video
@@ -87,7 +90,9 @@ projects.forEach((project, index) => {
                     autoplay
                     muted
                     playsinline
-                    preload="auto">
+                    preload="auto"
+                    aria-label="${alt}"
+                    style="${mediaStyle}">
                     <source src="${file}" type="video/webm">
                 </video>
             `;
@@ -95,9 +100,10 @@ projects.forEach((project, index) => {
 
         return `
             <img
-                src="${file}"
-                alt="${project.title}"
-                class="project-bg ${activeClass}">
+                src="${src}"
+                alt="${alt}"
+                class="project-bg ${activeClass}"
+                style="${mediaStyle}">
         `;
     }).join("");
     
