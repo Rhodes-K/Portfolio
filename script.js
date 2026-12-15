@@ -7,8 +7,8 @@ const projects = [
     description: "A 14-degree-of-freedom robotic hand with a fully articulating thumb.",
     link: "robotic-hand.html",
     media: [
-        {src:"Media/HandAsm.png", alt:"Full hand assembly image"},
-        {src:"Media/FingerProt.png", alt:"Compliant mechanism prototype print for finger mechanism"}
+        {src:"Media/HandAsm.png", alt:"Full hand assembly image", fit:"contain"},
+        {src:"Media/FingerProt.png", alt:"Compliant mechanism prototype print for finger mechanism", fit:"contain"}
     ]
 },
 {
@@ -82,7 +82,8 @@ projects.forEach((project, index) => {
         const alt = media.alt ?? project.title;
         const scale = media.scale ?? 1;
         const position = media.position ?? "center center";
-        const mediaStyle = `object-position:${position};transform:scale(${scale});`;
+        const fit = media.fit; ?? "cover"
+        const mediaStyle = `object-position:${position};transform:scale(${scale});object-fit:${fit};`;
         
         if (src.endsWith(".webm") || src.endsWith(".mp4")) {
 
