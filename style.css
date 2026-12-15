@@ -95,7 +95,7 @@ ul {
 .hero {
     min-height: 100vh;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
 
     padding: 120px 8vw;
@@ -124,7 +124,8 @@ ul {
 
     padding: 3rem;
 
-    max-width: 900px;
+    max-width: 850px;
+    width: min(850px, 90vw);
 }
 
 .hero-name {
