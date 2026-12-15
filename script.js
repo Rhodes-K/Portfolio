@@ -23,7 +23,7 @@ const projects = [
     description: "Designed, manufactured, and tested a miniature differential CMG for heading control of robotic mechanisms.",
     link: "cmg.html",
     media: [
-        {src:"Media/0001-0136.webm",alt:"CMG assembly blow up animation",scale:.9,position:"center right"
+        {src:"Media/0001-0136.webm", alt:"CMG assembly blow up animation", scale:.9}
     ]
 },
 {
@@ -80,7 +80,7 @@ projects.forEach((project, index) => {
         const alt = media.alt ?? project.title;
         const scale = media.scale ?? 1;
         const position = media.position ?? "center center";
-        const mediaStyle = 'object-position:${position};transform:scale(${scale});';
+        const mediaStyle = `object-position:${position};transform:scale(${scale});`;
         
         if (src.endsWith(".webm") || src.endsWith(".mp4")) {
 
@@ -93,7 +93,7 @@ projects.forEach((project, index) => {
                     preload="auto"
                     aria-label="${alt}"
                     style="${mediaStyle}">
-                    <source src="${file}" type="video/webm">
+                    <source src="${media}" type="video/webm">
                 </video>
             `;
         }
