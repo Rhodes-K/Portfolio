@@ -208,7 +208,7 @@ ul {
     font-weight: 900;
     line-height: 1;
 
-    color: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.25);
 
     z-index: 5;
 }
@@ -283,7 +283,7 @@ ul {
     background: none;
     border: none;
 
-    color: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.25);
 
     font-size: clamp(5rem, 10vw, 9rem);
     font-weight: 600;
