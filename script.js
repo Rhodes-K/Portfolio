@@ -88,6 +88,7 @@ projects.forEach((project, index) => {
             object-position: ${position};
             object-fit: ${fit};
             transform: scale(${scale});
+            transform-origin: ${position};
         `;
         
         if (src.endsWith(".webm") || src.endsWith(".mp4")) {
