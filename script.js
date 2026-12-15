@@ -23,7 +23,7 @@ const projects = [
     description: "Designed, manufactured, and tested a miniature differential CMG for heading control of robotic mechanisms.",
     link: "cmg.html",
     media: [
-        {src:"Media/0001-0136.webm", alt:"CMG assembly blow up animation", scale:.9}
+        {src:"Media/0001-0136.webm", alt:"CMG assembly blow up animation", scale:.9, position:"bottom right"}
     ]
 },
 {
@@ -93,7 +93,7 @@ projects.forEach((project, index) => {
                     preload="auto"
                     aria-label="${alt}"
                     style="${mediaStyle}">
-                    <source src="${media}" type="video/webm">
+                    <source src="${src}" type="video/webm">
                 </video>
             `;
         }
