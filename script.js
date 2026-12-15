@@ -82,7 +82,7 @@ projects.forEach((project, index) => {
         const alt = media.alt ?? project.title;
         const scale = media.scale ?? 1;
         const position = media.position ?? "center center";
-        const fit = media.fit; ?? "cover"
+        const fit = media.fit; ?? "cover";
         const mediaStyle = `object-position:${position};transform:scale(${scale});object-fit:${fit};`;
         
         if (src.endsWith(".webm") || src.endsWith(".mp4")) {
