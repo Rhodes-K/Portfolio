@@ -249,7 +249,7 @@ ul {
         linear-gradient(
             90deg,
             color-mix(in srgb, var(--project-accent) 55%, black) 0%,
-            transparent 80%
+            transparent 45%
         );
 }
 
