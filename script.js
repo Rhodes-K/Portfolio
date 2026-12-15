@@ -195,41 +195,113 @@ projectSections.forEach(project => {
     const nextBtn = project.querySelector(".next");
     const prevBtn = project.querySelector(".prev");
 
-    if (media.length <= 1) {
-        nextBtn.style.display = "none";
-        prevBtn.style.display = "none";
-        return;
-    }
+if (media.length <= 1) {
+    nextBtn.style.display = "none";
+    prevBtn.style.display = "none";
+    return;
+}
 
     let current = 0;
+    let autoScroll;
 
-    function showSlide(index) {
-        media.forEach(item => {item.classList.remove("active");});
-        media[index].classList.add("active");
+function clearAutoScroll() {
+    clearTimeout(autoScroll);
+}
+    
+function showSlide(index) {
+
+    clearAutoScroll();
+
+    current = (index + media.length) % media.length;
+
+    media.forEach(item => {
+
+        item.classList.remove("active");
+
+        if (item.tagName === "VIDEO") {
+            item.pause();
+        }
+
+    });
+
+    const activeMedia = media[current];
+
+    activeMedia.classList.add("active");
+
+    // VIDEO
+    if (activeMedia.tagName === "VIDEO") {
+
+        activeMedia.currentTime = 0;
+
+        activeMedia.play().catch(error => {
+            console.log("Video playback error:", error);
+        });
+
     }
 
+     // IMAGE
+    else if (media.length > 1) {
+
+        autoScroll = setTimeout(() => {
+
+            showSlide(current + 1);
+
+        }, 5000);
+
+    }
+
+}
+
+    // Next arrow
     nextBtn.addEventListener("click", () => {
-        current = (current + 1) % media.length;
-        showSlide(current);
+
+        showSlide(current + 1);
+
     });
 
+
+    // Previous arrow
     prevBtn.addEventListener("click", () => {
-        current = (current - 1 + media.length) % media.length;
-        showSlide(current);
-    });
-    
-});
 
-document.querySelectorAll("video").forEach(video => {
-
-    video.addEventListener("ended", () => {
-
-        // Pause for 3 seconds
-        setTimeout(() => {
-            video.currentTime = 0;
-            video.play();
-        }, 3000);
+        showSlide(current - 1);
 
     });
+
+    // Video completion
+    media.forEach(item => {
+
+        if (item.tagName !== "VIDEO") return;
+
+        item.addEventListener("ended", () => {
+
+            if (!item.classList.contains("active")) return;
+
+            clearAutoScroll();
+
+            autoScroll = setTimeout(() => {
+
+                if (media.length > 1) {
+
+                    showSlide(current + 1);
+
+                } else {
+
+                    // Restart single video after 3 seconds
+                    item.currentTime = 0;
+
+                    item.play().catch(error => {
+                        console.log("Video playback error:", error);
+                    });
+
+                }
+
+            }, 3000);
+
+        });
+
+    });
+
+    // Initialize carousel
+    showSlide(0);
 
 });
