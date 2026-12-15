@@ -122,11 +122,11 @@ projects.forEach((project, index) => {
 
                 ${mediaHTML}
 
-                <button class="carousel-btn prev">
+                <button class="carousel-btn prev"> aria-label="Previous image">
                     ❮
                 </button>
 
-                <button class="carousel-btn next">
+                <button class="carousel-btn next"> aria-label="Next image">
                     ❯
                 </button>
 
@@ -187,20 +187,6 @@ contacts.forEach(contact => {
 
 // Carousel
 
-document.querySelectorAll("video").forEach(video => {
-
-    video.addEventListener("ended", () => {
-
-        // Pause for 3 seconds
-        setTimeout(() => {
-            video.currentTime = 0;
-            video.play();
-        }, 3000);
-
-    });
-
-});
-
 const projectSections = document.querySelectorAll(".project");
 
 projectSections.forEach(project => {
@@ -232,4 +218,18 @@ projectSections.forEach(project => {
         showSlide(current);
     });
     
+});
+
+document.querySelectorAll("video").forEach(video => {
+
+    video.addEventListener("ended", () => {
+
+        // Pause for 3 seconds
+        setTimeout(() => {
+            video.currentTime = 0;
+            video.play();
+        }, 3000);
+
+    });
+
 });
